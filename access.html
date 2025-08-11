@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="stylesheet" href="styles.css">
+<title>OGY</title>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+  <div class="logo">
+<a href="index.html">
+<img src="bau/img/ogy.png" style="width: 40px; mix-blend-mode: multiply;"></a>
+  </div>
+
+<div class="address"> 
+京都府京都市中京区扇屋町664−1 OGY<br>
+664-1 OGIYACHO NAKAGYOKU KYOTO 
+</div>
+
+
+<div class="gmap">
+<a href="https://maps.app.goo.gl/fMGHFSFAYH1hDMyDA " target="_blank">google map</a>
+</div>
+
+</div>
+
+<div class="border-line long">--------------------------------------------------------------------------------------------------------------------</div>
+<div class="border-line short">-----------------------------------------------------------</div>
+
+<div class="route_container">
+<div class="route_A">
+
+<div class="A">
+堺町通よりお越しのかた<br> 
+from Sakaimachi-dori St
+</div>
+
+<div class="slideshow" id="slideshow">
+<div class="slides" id="slides">
+
+<figure>
+<img src="bau/img/sakaimachi_1.jpeg" alt="sakaimachi1">
+<figcaption>1. 駐車場が右手になるように道を進みます</figcaption>
+</figure>
+
+<figure>
+<img src="bau/img/sakaimachi_2.jpeg" alt="sakaimachi2">
+<figcaption>2. つきあたりの角をまがって</figcaption>
+</figure>
+
+<figure>
+<img src="bau/img/ogy.jpeg" alt="sakaimachi3">
+<figcaption>3. 到着です</figcaption>
+</figure>
+</div>
+
+<!-- arrow -->
+<div class="arrow left">←</div>
+<div class="arrow right">→</div>
+</div>
+</div> <!-- route A close -->
+
+
+<div class="route_B">
+
+  <div class="B">
+御池通よりお越しのかた<br>
+from Oike-dori St　
+</div>
+
+<div class="slideshow" id="slideshow">
+<div class="slides" id="slides">
+
+<figure>
+<img src="bau/img/oike_1.jpeg" alt="画像1">
+<figcaption>1. 建物AとBの間に細い道が見えます</figcaption>
+</figure>
+
+<figure>
+<img src="bau/img/ogy.jpeg" alt="画像3">
+<figcaption>2. 到着です</figcaption>
+</figure>
+</div>
+
+
+<!-- arrow -->
+<div class="arrow left">←</div>
+<div class="arrow right">→</div>
+</div>
+</div><!-- route B close -->
+
+</div><!-- route_container close -->
+
+<div class="taxi_info">
+タクシーには「堺町御池北側（さかいまち・おいけ・きたがわ）」と伝えます　<br> 
+you can ask your taxi driver "Sakaimachi Oike Kitagawa" to get OGY<br>
+</div>
+
+<div class="border-line long">--------------------------------------------------------------------------------------------------------------------</div>
+<div class="border-line short">-----------------------------------------------------------</div>
+
+
+<div class="email">
+Email
+</div>
+
+
+<div class="border-line long">--------------------------------------------------------------------------------------------------------------------</div>
+<div class="border-line short">-----------------------------------------------------------</div>
+
+
+</div>  
+
+<div class="map"></div>
+<div class="today"></div>
+
+<script>
+document.querySelectorAll(".slideshow").forEach(slideshow => {
+const slides = slideshow.querySelector(".slides");
+const figures = slides.querySelectorAll("figure");
+const slideWidth = 250;
+let current = 0;
+
+const updateSlide = () => {
+slides.style.transform = `translateX(-${current * slideWidth}px)`;
+};
+
+const nextSlide = () => {
+if (current < figures.length - 1) {
+current++;
+updateSlide();
+}
+};
+
+const prevSlide = () => {
+if (current > 0) {
+current--;
+updateSlide();
+}
+};
+
+slideshow.querySelector(".arrow.left").addEventListener("click", prevSlide);
+slideshow.querySelector(".arrow.right").addEventListener("click", nextSlide);
+
+// スワイプ対応
+let startX = 0;
+slideshow.addEventListener("touchstart", (e) => {
+startX = e.touches[0].clientX;
+});
+
+slideshow.addEventListener("touchend", (e) => {
+const endX = e.changedTouches[0].clientX;
+const diff = endX - startX;
+if (diff > 50) prevSlide();
+if (diff < -50) nextSlide();
+});
+});
+
+</script>
+
+
+
+</body>
+</html>
