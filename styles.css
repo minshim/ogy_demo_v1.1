@@ -190,18 +190,13 @@ a {
   }
 }
 
-@media screen and (max-width: 525px) {
-  .long {
-    display: none;
-  }
-  .short {
-    display: block;
-  }
+.long {
+  display: block;
 }
-
 .short {
   display: none;
 }
+
 
 @media screen and (max-width: 525px) {
   .long {
