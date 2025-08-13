@@ -13,7 +13,9 @@ body {
   text-align: center;
   font-size: 12px;
   color: blue;
-  background-color: powderbluel
+  /* background-color: powderbluel */
+  justify-content: center; /* 横中央 */
+  align-items: center;    /* 縦中央 */
   
 }
 
@@ -49,6 +51,7 @@ body {
   margin:0 auto;
   margin-top: 40px;
   max-width: 550px;
+  width: 100%;
 
 }
 
@@ -142,6 +145,8 @@ a {
 
 .border-line  {
   font-family: monospace; color: blue; white-space: nowrap; margin: 20px 0;
+  overflow: hidden; 
+  white-space: nowrap;
 }
 
 .map {
